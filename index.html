@@ -186,6 +186,9 @@ const WHATSAPP = "5579988623433";
 const PHOTO = "";
 const SERVICOS = ["Sites","Landing pages","E-commerce","Sistemas","Identidade digital","Cardápio digital"];
 const PROJECTS = [
+  { nome:"Prospecta", tag:"SaaS / Prospecção local",
+    desc:"Ferramenta online que encontra empresas locais sem site e sem Instagram por cidade e segmento, com radar, contatos salvos e mensagem pronta para abordagem manual. Login, teste grátis de 7 dias e assinatura mensal.",
+    stack:"Cloudflare Pages · Workers · D1 · JavaScript", img:"https://prospecta-app.pages.dev/og-image.png", link:"https://prospecta-app.pages.dev" },
   { nome:"Nandy Govi", tag:"Portfolio / Personal brand",
     desc:"Interface com sensação premium e acabamento refinado para apresentação pessoal e de marca.",
     stack:"HTML · CSS · JS · Netlify", preview:"https://nandygovi.netlify.app/", link:"https://nandygovi.netlify.app/" },
@@ -237,6 +240,9 @@ PROJECTS.forEach((p,i)=>{
     box.appendChild(f);
     const fit=()=>{const k=Math.max(box.clientWidth/1280,box.clientHeight/800);f.style.width=box.clientWidth/k+"px";f.style.height=box.clientHeight/k+"px";f.style.transform=`scale(${k})`};
     fit();new ResizeObserver(fit).observe(box);
+  }else if(p.img){
+    const img=document.createElement("img");img.src=p.img;img.alt=`Imagem do projeto ${p.nome}`;img.loading="lazy";
+    a.querySelector(".shot").replaceChildren(img);
   }else if(p.screens){
     const img=document.createElement("img");img.src=p.screens[0].src;img.alt=`Captura da tela ${p.screens[0].title} do Kavazar Gestão`;img.loading="lazy";
     a.querySelector(".shot").replaceChildren(img);
